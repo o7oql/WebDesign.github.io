@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمة التوصيل | فندق ولفنغ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== الهيدر ===== -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-main">🐾 فندق <span>ولفنغ</span></div>
+                <div class="logo-sub">Volfung Dog Hotel</div>
+            </div>
+            
+            <div class="accessibility-controls">
+                <button id="darkModeToggle" class="access-btn" aria-label="تبديل الوضع الداكن">
+                    <span class="icon">🌙</span>
+                </button>
+                <button id="textDecrease" class="access-btn" aria-label="تصغير النص">A-</button>
+                <button id="textIncrease" class="access-btn" aria-label="تكبير النص">A+</button>
+                <button id="textReset" class="access-btn" aria-label="إعادة تعيين">⟲</button>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">من نحن</a></li>
+                    <li><a href="services.html">الخدمات</a></li>
+                    <li><a href="packages.html">الباقات</a></li>
+                    <li><a href="delivery.html" class="active">التوصيل</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== عنوان الصفحة ===== -->
+    <main class="container page-content">
+        <h1 class="section-title fade-in">🚗 خدمة التوصيل من وإلى</h1>
+        <p class="section-subtitle fade-in">املأ البيانات التالية لحجز خدمة نقل كلبك بأمان</p>
+
+        <!-- ===== النموذج العملي ===== -->
+        <div class="contact-wrapper">
+            
+            <!-- نموذج الحجز -->
+            <form id="deliveryForm" class="fade-in">
+                
+                <!-- بيانات العميل -->
+                <h3 style="margin-bottom: 20px; color: var(--primary-color);">👤 بياناتك</h3>
+                
+                <div class="form-group">
+                    <label for="name">الاسم الكامل *</label>
+                    <input type="text" id="name" name="name" required placeholder="أدخل اسمك">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="مثال: +852 1234 5678">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com">
+                </div>
+
+                <!-- تفاصيل الرحلة -->
+                <h3 style="margin: 30px 0 20px; color: var(--primary-color);">📍 تفاصيل الرحلة</h3>
+                
+                <div class="form-group">
+                    <label for="tripType">نوع الخدمة *</label>
+                    <select id="tripType" name="tripType" required>
+                        <option value="">اختر النوع</option>
+                        <option value="pickup">🚙 استلام من العنوان وتوصيل للفندق</option>
+                        <option value="dropoff">🚙 استلام من الفندق وتوصيل للعنوان</option>
+                        <option value="round">🔄 ذهاب وعودة (استلام + توصيل)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pickup">عنوان الاستلام *</label>
+                    <input type="text" id="pickup" name="pickup" required placeholder="العنوان الكامل للاستلام">
+                </div>
+                
+                <div class="form-group">
+                    <label for="dropoff">عنوان التوصيل *</label>
+                    <input type="text" id="dropoff" name="dropoff" required placeholder="العنوان الكامل للتوصيل">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="date">تاريخ الرحلة *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">الوقت المفضل *</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                </div>
+
+                <!-- بيانات الكلب -->
+                <h3 style="margin: 30px 0 20px; color: var(--primary-color);">🐕 بيانات الكلب</h3>
+                
+                <div class="form-group">
+                    <label for="dogName">اسم الكلب *</label>
+                    <input type="text" id="dogName" name="dogName" required placeholder="اسم كلبك">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="breed">السلالة</label>
+                        <input type="text" id="breed" name="breed" placeholder="مثال: جولدن">
+                    </div>
+                    <div class="form-group">
+                        <label for="size">الحجم</label>
+                        <select id="size" name="size">
+                            <option value="">اختر الحجم</option>
+                            <option value="small">صغير (أقل من 10 كجم)</option>
+                            <option value="medium">متوسط (10-25 كجم)</option>
+                            <option value="large">كبير (أكثر من 25 كجم)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">ملاحظات هامة (صحة، سلوك، طعام)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="أي معلومات يحتاج السائق لمعرفتها..."></textarea>
+                </div>
+
+                <!-- زر الإرسال -->
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">✅ تأكيد الحجز</button>
+                <p id="formMessage" style="margin-top: 15px; font-weight: 600; text-align: center;"></p>
+            </form>
+
+            <!-- معلومات جانبية -->
+            <div class="contact-info fade-in">
+                <h3>ℹ️ معلومات هامة</h3>
+                
+                <p><strong>📞 للتواصل السريع:</strong></p>
+                <p>📱 <a href="tel:0791231367" style="color: var(--secondary-color);">0791231367</a></p>
+                <p>💬 <a href="https://wa.me/971791231367" style="color: var(--secondary-color);">واتساب مباشر</a></p>
+                
+                <hr style="border-color: rgba(255,255,255,0.2); margin: 20px 0;">
+                
+                <p><strong>⏰ ساعات الخدمة:</strong></p>
+                <p>يومياً من 7:00 صباحاً حتى 9:00 مساءً</p>
+                
+                <hr style="border-color: rgba(255,255,255,0.2); margin: 20px 0;">
+                
+                <p><strong>📋 قبل الحجز:</strong></p>
+                <p>• احجز قبل 24 ساعة على الأقل</p>
+                <p>• جهّز شهادة التطعيم</p>
+                <p>• أخبرنا عن أي احتياجات خاصة</p>
+                
+                <hr style="border-color: rgba(255,255,255,0.2); margin: 20px 0;">
+                
+                <p><strong>🛡️ ضمان الخدمة:</strong></p>
+                <p>• مركبات مخصصة وآمنة</p>
+                <p>• سائقون مدربون</p>
+                <p>• تتبع مباشر للرحلة</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== الفوتر ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>عن فندق ولفنغ</h4>
+                    <p>نحن نقدم أفضل خدمات الرعاية للكلاب في هونغ كونغ مع مرافق استثنائية وفريق متخصص.</p>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">📷</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📹</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">الخدمات</a></li>
+                        <li><a href="packages.html">الباقات</a></li>
+                        <li><a href="delivery.html">التوصيل</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>الخدمات</h4>
+                    <ul>
+                        <li><a href="#">الرعاية البيطرية</a></li>
+                        <li><a href="#">التنظيف والاستحمام</a></li>
+                        <li><a href="#">التدريب والأنشطة</a></li>
+                        <li><a href="#">النقل والتوصيل</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>معلومات الاتصال</h4>
+                    <p>📍 هونغ كونغ، الصين</p>
+                    <p>📞 0791231367</p>
+                    <p>📧 omaralkateeb302@gmail.com</p>
+                    <p>🕐 يومياً 8:00 صباحاً - 8:00 مساءً</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © 2025 فندق ولفنغ للكلاب</p>
+                <div class="footer-links">
+                    <a href="#">سياسة الخصوصية</a>
+                    <a href="#">شروط الاستخدام</a>
+                    <a href="#">سياسة الكوكيز</a>
+                    <a href="#">خريطة الموقع</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ⭐ زر الدعم الفني العائم -->
+    <div class="support-widget">
+        <button id="supportToggle" class="support-btn" aria-label="مركز الدعم">
+            <span class="icon">🎧</span>
+            <span class="pulse"></span>
+        </button>
+        
+        <div id="supportPanel" class="support-panel">
+            <div class="support-header">
+                <h3>🎧 مركز الدعم الفني</h3>
+                <button id="supportClose" class="close-btn">×</button>
+            </div>
+            <div class="support-body">
+                <div class="quick-contact">
+                    <a href="tel:0791231367" class="contact-item"><span>📞</span><span>0791231367</span></a>
+                    <a href="mailto:omaralkateeb302@gmail.com" class="contact-item"><span>📧</span><span>أرسل إيميل</span></a>
+                    <a href="https://wa.me/971791231367" class="contact-item" target="_blank"><span>💬</span><span>واتساب</span></a>
+                </div>
+                <hr class="divider">
+                <h4>📩 أرسل لنا رسالة</h4>
+                <form id="supportForm" novalidate>
+                    <input type="hidden" name="_subject" value="🔔 رسالة جديدة من موقع فندق ولفنغ!">
+                    <div class="form-group"><input type="text" name="name" placeholder="الاسم" required></div>
+                    <div class="form-group"><input type="email" name="email" placeholder="البريد" required></div>
+                    <div class="form-group">
+                        <select name="subject" required>
+                            <option value="">اختر الموضوع</option>
+                            <option value="حجز">حجز واستفسار</option>
+                            <option value="توصيل">خدمة التوصيل</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><textarea name="message" placeholder="الرسالة..." rows="3" required></textarea></div>
+                    <button type="submit" class="submit-btn">إرسال 🚀</button>
+                </form>
+                <div id="supportMessage" class="form-response"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
